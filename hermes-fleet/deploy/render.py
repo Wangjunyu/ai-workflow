@@ -104,7 +104,10 @@ def render_host(host_name: str, staging_dir: Path):
                 print(f"  → {scripts_dst}")
 
         # 复制 shared skills (deploy to global ~/.hermes/skills/ AND per-profile)
-        skills_src = FLEET_ROOT / "shared" / "skills"
+        # 唯一母版：~/leon-skills/hermes（Hermes 工具 SOP）。旧源 shared/skills 已废弃。
+        skills_src = Path.home() / "leon-skills" / "hermes"
+        if not skills_src.exists():
+            skills_src = FLEET_ROOT / "shared" / "skills"  # fallback 旧源（已清空）
         if skills_src.exists() and any(skills_src.iterdir()):
             # Global skills (for profiles without their own skills dir)
             skills_dst = staging_dir / "shared" / "skills"
